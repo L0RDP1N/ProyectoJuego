@@ -16,6 +16,11 @@ public class Principal extends PApplet{
     List<HashMap<String, Object>> quadList = new ArrayList<HashMap<String, Object>>();
     int totalCuadros = 4;
     int tamanoCuadro = 60;
+    int puntos = 0;
+    int segundosTotales = 30;
+
+    //estado del juego: 0 inicio, 1 jugando, 2 fin
+    int estado = 0;
 
     @Override public void settings(){
         size(600, 600);
@@ -30,10 +35,16 @@ public class Principal extends PApplet{
     @Override public void draw(){
         background(75);//fondo gris
         configuraCaracteristicas();
-        int i = 0;
-        while( i < quadList.size() ){
-            drawQuad(quadList.get(i));
-            i++;
+        if( estado == 0 ){
+            pantallaInicio();
+        }
+        else{
+            if( estado == 1 ){
+                jugar();
+            }
+            else{
+                pantallaFin();
+            }
         }
     }
 
@@ -72,6 +83,37 @@ public class Principal extends PApplet{
             fill(0, 200, 90);
         }
         rect(x, y, ancho, alto, radio);
+    }
+
+    void pantallaInicio(){
+        fill(255);
+        textSize(48);
+        text("Atrapa Cuadros", 300, 200);
+        textSize(20);
+        text("haz clic en los cuadros para ganar puntos", 300, 280);
+        text("tienes " + segundosTotales + " segundos", 300, 320);
+        text("haz clic para empezar", 300, 400);
+    }
+
+    void jugar(){
+        int i = 0;
+        while( i < quadList.size() ){
+            drawQuad(quadList.get(i));
+            i++;
+        }
+        fill(255);
+        textSize(24);
+        text("puntos: " + puntos, 100, 40);
+    }
+
+    void pantallaFin(){
+        fill(255);
+        textSize(48);
+        text("Fin del juego", 300, 200);
+        textSize(32);
+        text("puntos: " + puntos, 300, 280);
+        textSize(20);
+        text("haz clic para jugar otra vez", 300, 380);
     }
 
     public static void main(String[] args){
