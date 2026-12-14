@@ -16,4 +16,18 @@ public class Funciones{
         quad.put("radius", radius);
         return quad;
     }
+
+    //proposito: revisa si el mouse esta encima de un cuadro
+    //parametros: el cuadro y la posicion del mouse
+    //retorno: true si el mouse esta dentro, si no false
+    public static boolean isMouseOver(HashMap<String, Object> quad, float ratonX, float ratonY){
+        //casting de Object a Float para poder hacer operaciones
+        float x = (Float) quad.get("x");
+        float y = (Float) quad.get("y");
+        float ancho = (Float) quad.get("width");
+        float alto = (Float) quad.get("height");
+        boolean isInRangeX = (ratonx > x && ratonX <= x + ancho);
+        boolean isInRangeY = (ratonY > y && ratonY <= y + alto);
+        return (isInRangeX && isInRangeY);
+    }
 }
