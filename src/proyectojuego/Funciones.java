@@ -30,4 +30,11 @@ public class Funciones{
         boolean isInRangeY = (ratonY > y && ratonY <= y + alto);
         return (isInRangeX && isInRangeY);
     }
+
+    //proposito: cambia la posicion de un cuadro
+    //parametros: el cuadro y su nueva posicion
+    public static void moverCuadro(HashMap<String, Object> quad, float nuevaX, float nuevaY){
+        quad.put("x", nuevaX);
+        quad.put("y", nuevaY);
+    }
 }
