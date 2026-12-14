@@ -71,7 +71,7 @@ public class Principal extends PApplet{
         else{
             fill(0, 200, 90);
         }
-        rect(x, y, ancho, alto, radio)
+        rect(x, y, ancho, alto, radio);
     }
 
     public static void main(String[] args){
