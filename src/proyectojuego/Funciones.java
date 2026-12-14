@@ -37,4 +37,15 @@ public class Funciones{
         quad.put("x", nuevaX);
         quad.put("y", nuevaY);
     }
+
+    //proposito: calcula los segundos que faltan para terminar
+    //parametros: frames pasados, segundos totales y fps
+    //retorno: segundos restantes (0 si ya se acabo el tiempo)
+    public static int segundosRestantes(int frames, int segundosTotales, int fps){
+        int restantes = segundosTotales - frames / fps;
+        if( restantes < 0 ){
+            restantes = 0;
+        }
+        return restantes;
+    }
 }

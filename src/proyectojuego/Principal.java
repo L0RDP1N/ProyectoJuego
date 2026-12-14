@@ -18,6 +18,7 @@ public class Principal extends PApplet{
     int tamanoCuadro = 60;
     int puntos = 0;
     int segundosTotales = 30;
+    int frameInicio = 0;
 
     //estado del juego: 0 inicio, 1 jugando, 2 fin
     int estado = 0;
@@ -96,6 +97,7 @@ public class Principal extends PApplet{
     }
 
     void jugar(){
+        int segundos = Funciones.segundosRestantes(frameCount - frameInicio, segundosTotales, 30);
         int i = 0;
         while( i < quadList.size() ){
             drawQuad(quadList.get(i));
@@ -104,6 +106,11 @@ public class Principal extends PApplet{
         fill(255);
         textSize(24);
         text("puntos: " + puntos, 100, 40);
+        text("tiempo: " + segundos, 500, 40);
+        //cuando se acaba el tiempo termina el juego
+        if( segundos == 0 ){
+            estado = 2;
+        }
     }
 
     void pantallaFin(){
