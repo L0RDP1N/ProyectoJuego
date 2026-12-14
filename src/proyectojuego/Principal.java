@@ -124,7 +124,7 @@ public class Principal extends PApplet{
     }
 
     //proposito: el clic empieza, suma puntos o reinicia
-    @Override public void mouseclicked(){
+    @Override public void mouseClicked(){
         if( estado == 1 ){
             int i = 0;
             while( i < quadList.size() ){
