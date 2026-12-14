@@ -26,7 +26,7 @@ public class Funciones{
         float y = (Float) quad.get("y");
         float ancho = (Float) quad.get("width");
         float alto = (Float) quad.get("height");
-        boolean isInRangeX = (ratonx > x && ratonX <= x + ancho);
+        boolean isInRangeX = (ratonX > x && ratonX <= x + ancho);
         boolean isInRangeY = (ratonY > y && ratonY <= y + alto);
         return (isInRangeX && isInRangeY);
     }
