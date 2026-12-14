@@ -123,6 +123,28 @@ public class Principal extends PApplet{
         text("haz clic para jugar otra vez", 300, 380);
     }
 
+    //proposito: el clic empieza, suma puntos o reinicia
+    @Override public void mouseclicked(){
+        if( estado == 1 ){
+            int i = 0;
+            while( i < quadList.size() ){
+                HashMap<String, Object> quad = quadList.get(i);
+                //si el clic fue en el cuadro suma y mueve
+                if( Funciones.isMouseOver(quad, mouseX, mouseY) == true ){
+                    puntos++;
+                    Funciones.moverCuadro(quad, random(vMinimo, vMaximo - tamanoCuadro), random(margenSuperior, vMaximo - tamanoCuadro));
+                }
+                i++;
+            }
+        }
+        else{
+            puntos = 0;
+            crearCuadros();
+            frameInicio = frameCount;
+            estado = 1;
+        }
+    }
+
     public static void main(String[] args){
         PApplet.main(Principal.class);
     }
